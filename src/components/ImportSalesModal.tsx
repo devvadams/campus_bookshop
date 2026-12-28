@@ -281,13 +281,13 @@ export function ImportSalesWorkspace({
     <div className="space-y-6">
       {/* Toolbar */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="inline-flex w-fit rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+        <div className="inline-flex w-fit rounded-xl border border-neutral-200 bg-[#FAF9F6] p-1 text-xs">
           <button
             type="button"
             onClick={() => setCurrencyMode("NGN")}
             className={cn(
               "rounded-lg px-3 py-1.5 font-medium transition-colors",
-              currencyMode === "NGN" ? "bg-white text-[#0F172A] shadow-xs" : "text-slate-500"
+              currencyMode === "NGN" ? "bg-white text-[#000000] shadow-xs" : "text-neutral-500"
             )}
           >
             File is in NGN (₦)
@@ -297,7 +297,7 @@ export function ImportSalesWorkspace({
             onClick={() => setCurrencyMode("USD")}
             className={cn(
               "rounded-lg px-3 py-1.5 font-medium transition-colors",
-              currencyMode === "USD" ? "bg-white text-[#0F172A] shadow-xs" : "text-slate-500"
+              currencyMode === "USD" ? "bg-white text-[#000000] shadow-xs" : "text-neutral-500"
             )}
           >
             Convert USD → NGN
@@ -308,7 +308,7 @@ export function ImportSalesWorkspace({
           <button
             type="button"
             onClick={handleDownloadSample}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-[#FAF9F6]"
           >
             <Download className="h-3.5 w-3.5" />
             Template
@@ -316,7 +316,7 @@ export function ImportSalesWorkspace({
           <button
             type="button"
             onClick={handleLoadBuiltInSample}
-            className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-[#4F46E5] hover:bg-indigo-100"
+            className="rounded-xl border border-[#E2D4AE] bg-[#F7F3E8] px-3 py-1.5 text-xs font-medium text-[#9D7A26] hover:bg-[#EFE6CF]"
           >
             Load sample CSV
           </button>
@@ -341,8 +341,8 @@ export function ImportSalesWorkspace({
           "flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed text-center transition-colors",
           compact ? "px-6 py-10" : "px-6 py-14",
           dragging
-            ? "border-[#4F46E5] bg-indigo-50/50"
-            : "border-slate-300 bg-slate-50/50 hover:border-indigo-400 hover:bg-indigo-50/20"
+            ? "border-[#9D7A26] bg-[#F7F3E8]/50"
+            : "border-neutral-300 bg-[#FAF9F6] hover:border-[#9D7A26] hover:bg-[#F7F3E8]/30"
         )}
       >
         <input
@@ -356,11 +356,11 @@ export function ImportSalesWorkspace({
             e.target.value = "";
           }}
         />
-        <Upload className="h-6 w-6 text-slate-400" strokeWidth={1.75} />
-        <p className="mt-3 text-sm font-medium text-[#0F172A]">
+        <Upload className="h-6 w-6 text-neutral-400" strokeWidth={1.75} />
+        <p className="mt-3 text-sm font-medium text-[#000000]">
           {processing ? "Validating file..." : "Drop a CSV or Excel file here, or click to browse"}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-neutral-500">
           Validates 12 required columns and skips duplicate OrderIDs
         </p>
       </div>
@@ -378,8 +378,8 @@ export function ImportSalesWorkspace({
                 isMissing
                   ? "border-rose-200 bg-rose-50 text-rose-700"
                   : isPresent
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                  : "border-slate-200 bg-white text-slate-500"
+                  ? "border-[#E2D4AE] bg-[#F7F3E8] text-[#9D7A26]"
+                  : "border-neutral-200 bg-white text-neutral-500"
               )}
             >
               {col}
@@ -404,21 +404,21 @@ export function ImportSalesWorkspace({
           )}
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs text-slate-500">Total Rows</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-[#0F172A]">
+            <div className="rounded-xl border border-neutral-200 bg-white p-4">
+              <p className="text-xs text-neutral-500">Total Rows</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums text-[#000000]">
                 {summary.totalRows}
               </p>
             </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-              <p className="text-xs text-emerald-700">Valid</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-emerald-800">
+            <div className="rounded-xl border border-[#E2D4AE] bg-[#F7F3E8]/60 p-4">
+              <p className="text-xs text-[#9D7A26]">Valid</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums text-[#83651E]">
                 {summary.validRecords.length}
               </p>
             </div>
-            <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
-              <p className="text-xs text-amber-700">Duplicates</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-amber-800">
+            <div className="rounded-xl border border-[#E2D4AE] bg-[#F7F3E8]/60 p-4">
+              <p className="text-xs text-[#9D7A26]">Duplicates</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums text-[#9D7A26]">
                 {summary.duplicateRows.length}
               </p>
             </div>
@@ -430,13 +430,13 @@ export function ImportSalesWorkspace({
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-slate-200">
-            <div className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-600">
+          <div className="overflow-hidden rounded-xl border border-neutral-200">
+            <div className="border-b border-neutral-200 bg-[#FAF9F6] px-4 py-2.5 text-xs font-medium text-neutral-600">
               Preview — First {summary.previewRows.length} rows of {summary.fileName}
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px] text-left text-xs">
-                <thead className="border-b border-slate-200 bg-white text-[11px] font-medium text-slate-500">
+                <thead className="border-b border-neutral-200 bg-white text-[11px] font-medium text-neutral-500">
                   <tr>
                     <th className="px-3 py-2.5">Row</th>
                     <th className="px-3 py-2.5">Status</th>
@@ -448,23 +448,23 @@ export function ImportSalesWorkspace({
                     <th className="px-3 py-2.5 text-right">Sales</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 bg-white">
+                <tbody className="divide-y divide-neutral-100 bg-white">
                   {summary.previewRows.map((p) => (
                     <tr
                       key={p.rowNumber}
                       className={cn(
-                        p.status === "duplicate" && "bg-amber-50/30",
+                        p.status === "duplicate" && "bg-[#F7F3E8]/40",
                         p.status === "rejected" && "bg-rose-50/30"
                       )}
                     >
-                      <td className="px-3 py-2.5 font-mono text-slate-400">{p.rowNumber}</td>
+                      <td className="px-3 py-2.5 font-mono text-neutral-400">{p.rowNumber}</td>
                       <td className="px-3 py-2.5">
                         <span
                           title={p.reason}
                           className={cn(
                             "rounded-full px-2 py-0.5 text-[11px] font-medium",
-                            p.status === "valid" && "bg-emerald-50 text-emerald-700",
-                            p.status === "duplicate" && "bg-amber-50 text-amber-700",
+                            p.status === "valid" && "bg-[#F7F3E8] text-[#9D7A26]",
+                            p.status === "duplicate" && "bg-[#F7F3E8] text-[#9D7A26]",
                             p.status === "rejected" && "bg-rose-50 text-rose-700"
                           )}
                         >
@@ -475,16 +475,16 @@ export function ImportSalesWorkspace({
                             : "Rejected"}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-slate-700">
+                      <td className="px-3 py-2.5 font-mono text-neutral-700">
                         {String(p.raw.OrderID ?? "—")}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-600">
+                      <td className="px-3 py-2.5 text-neutral-600">
                         {String(p.raw.OrderDate ?? "—")}
                       </td>
-                      <td className="px-3 py-2.5 font-medium text-[#0F172A]">
+                      <td className="px-3 py-2.5 font-medium text-[#000000]">
                         {String(p.raw.BookTitle ?? "—")}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-600">
+                      <td className="px-3 py-2.5 text-neutral-600">
                         {String(p.raw.Format ?? "—")}
                       </td>
                       <td className="px-3 py-2.5 text-right font-mono">
@@ -506,7 +506,7 @@ export function ImportSalesWorkspace({
             <button
               type="button"
               onClick={() => setSummary(null)}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-[#FAF9F6]"
             >
               Clear
             </button>
@@ -518,7 +518,7 @@ export function ImportSalesWorkspace({
                 summary.missingColumns.length > 0
               }
               onClick={handleConfirmImport}
-              className="rounded-xl bg-[#4F46E5] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-[#9D7A26] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#83651E] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Import {summary.validRecords.length} record
               {summary.validRecords.length === 1 ? "" : "s"}

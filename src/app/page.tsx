@@ -117,10 +117,10 @@ export default function ExecutiveDashboardPage() {
       {/* Clean Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#000000] sm:text-3xl">
             Overview
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-neutral-500">
             {formatNumber(sales.length)} sales across {formatNumber(books.length)} registered titles
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function ExecutiveDashboardPage() {
           {can("view_forecasting") && (
             <Link
               href="/forecasting"
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50"
+              className="rounded-xl border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FAF9F6]"
             >
               Forecasting
             </Link>
@@ -137,7 +137,7 @@ export default function ExecutiveDashboardPage() {
           {can("view_restocking") && (
             <Link
               href="/restocking"
-              className="rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+              className="rounded-xl bg-[#9D7A26] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#83651E]"
             >
               Review restocks
             </Link>
@@ -145,7 +145,7 @@ export default function ExecutiveDashboardPage() {
           {!can("view_restocking") && can("use_pos") && (
             <Link
               href="/pos"
-              className="rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+              className="rounded-xl bg-[#9D7A26] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#83651E]"
             >
               New sale
             </Link>
@@ -191,15 +191,15 @@ export default function ExecutiveDashboardPage() {
 
       {/* Chart + Best Sellers */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 xl:col-span-2">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 xl:col-span-2">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-semibold text-[#0F172A]">
+              <h2 className="text-base font-semibold text-[#000000]">
                 {trendRange === "monthly" ? "Monthly sales" : "Weekly sales"}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">Revenue in Nigerian Naira (₦)</p>
+              <p className="mt-0.5 text-xs text-neutral-500">Revenue in Nigerian Naira (₦)</p>
             </div>
-            <div className="inline-flex w-fit rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <div className="inline-flex w-fit rounded-xl border border-neutral-200 bg-[#FAF9F6] p-1">
               {(
                 [
                   { id: "12w", label: "12W" },
@@ -214,8 +214,8 @@ export default function ExecutiveDashboardPage() {
                   className={cn(
                     "rounded-lg px-3 py-1 text-xs font-medium transition-colors",
                     trendRange === tab.id
-                      ? "bg-white text-[#4F46E5] shadow-xs"
-                      : "text-slate-500 hover:text-[#0F172A]"
+                      ? "bg-white text-[#9D7A26] shadow-xs"
+                      : "text-neutral-500 hover:text-[#000000]"
                   )}
                 >
                   {tab.label}
@@ -228,21 +228,21 @@ export default function ExecutiveDashboardPage() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trendData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="indigoRevenueGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.16} />
-                    <stop offset="95%" stopColor="#4F46E5" stopOpacity={0} />
+                  <linearGradient id="goldRevenueGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#9D7A26" stopOpacity={0.16} />
+                    <stop offset="95%" stopColor="#9D7A26" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fill: "#64748B", fontSize: 11 }}
+                  tick={{ fill: "#737373", fontSize: 11 }}
                   tickLine={false}
                   axisLine={{ stroke: "#E2E8F0" }}
                   minTickGap={20}
                 />
                 <YAxis
-                  tick={{ fill: "#64748B", fontSize: 11 }}
+                  tick={{ fill: "#737373", fontSize: 11 }}
                   tickLine={false}
                   axisLine={false}
                   width={56}
@@ -251,7 +251,7 @@ export default function ExecutiveDashboardPage() {
                 <Tooltip
                   contentStyle={{
                     borderRadius: "12px",
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid #E5E5E5",
                     boxShadow: "0 8px 20px -6px rgb(15 23 42 / 0.12)",
                     fontSize: "12px",
                   }}
@@ -264,45 +264,45 @@ export default function ExecutiveDashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#4F46E5"
+                  stroke="#9D7A26"
                   strokeWidth={2}
-                  fill="url(#indigoRevenueGrad)"
-                  activeDot={{ r: 4, fill: "#4F46E5", stroke: "#FFFFFF", strokeWidth: 2 }}
+                  fill="url(#goldRevenueGrad)"
+                  activeDot={{ r: 4, fill: "#9D7A26", stroke: "#FFFFFF", strokeWidth: 2 }}
                 />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
+        <section className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#0F172A]">Best sellers</h2>
+            <h2 className="text-base font-semibold text-[#000000]">Best sellers</h2>
             <Link
               href="/books"
-              className="text-xs font-medium text-[#4F46E5] hover:text-indigo-700"
+              className="text-xs font-medium text-[#9D7A26] hover:text-[#83651E]"
             >
               See all
             </Link>
           </div>
 
-          <div className="mt-5 flex-1 divide-y divide-slate-100">
+          <div className="mt-5 flex-1 divide-y divide-neutral-100">
             {bestSellingBooks.map((book) => (
               <div
                 key={book.id}
                 className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[#0F172A]">{book.title}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <p className="truncate text-sm font-medium text-[#000000]">{book.title}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-neutral-500">
                     <span>{book.genre}</span>
                     <FormatBadge format={book.format} />
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-sm font-semibold tabular-nums text-[#0F172A]">
+                  <p className="text-sm font-semibold tabular-nums text-[#000000]">
                     {book.totalSoldUnits} sold
                   </p>
-                  <p className="text-[11px] tabular-nums text-slate-500">
+                  <p className="text-[11px] tabular-nums text-neutral-500">
                     {formatCurrency(book.totalRevenue, true)}
                   </p>
                 </div>
@@ -314,13 +314,13 @@ export default function ExecutiveDashboardPage() {
 
       {/* Quiet Forecast Summary Strip */}
       {can("view_forecasting") && (
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div>
-              <p className="text-xs font-medium text-slate-500">Weekly forecast benchmark</p>
-              <p className="mt-1 text-base font-semibold text-[#0F172A]">
+              <p className="text-xs font-medium text-neutral-500">Weekly forecast benchmark</p>
+              <p className="mt-1 text-base font-semibold text-[#000000]">
                 Best model:{" "}
-                <span className="text-emerald-700">{aggregateForecast.bestModel}</span>
+                <span className="text-[#9D7A26]">{aggregateForecast.bestModel}</span>
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -330,13 +330,13 @@ export default function ExecutiveDashboardPage() {
                   className={cn(
                     "rounded-xl border px-3.5 py-2.5 sm:px-4",
                     m.isBest
-                      ? "border-emerald-200 bg-emerald-50/50"
-                      : "border-slate-200 bg-slate-50/50"
+                      ? "border-[#E2D4AE] bg-[#F7F3E8]/60"
+                      : "border-neutral-200 bg-[#FAF9F6]"
                   )}
                 >
-                  <p className="text-[11px] font-medium text-slate-500">{m.shortName}</p>
-                  <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#0F172A]">
-                    {m.rmse.toFixed(2)} <span className="text-[11px] font-normal text-slate-400">RMSE</span>
+                  <p className="text-[11px] font-medium text-neutral-500">{m.shortName}</p>
+                  <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#000000]">
+                    {m.rmse.toFixed(2)} <span className="text-[11px] font-normal text-neutral-400">RMSE</span>
                   </p>
                 </div>
               ))}
@@ -346,13 +346,13 @@ export default function ExecutiveDashboardPage() {
       )}
 
       {/* Recent Transactions */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
-          <h2 className="text-base font-semibold text-[#0F172A]">Recent sales</h2>
+      <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+        <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4 sm:px-6">
+          <h2 className="text-base font-semibold text-[#000000]">Recent sales</h2>
           {can("use_pos") && (
             <Link
               href="/pos"
-              className="text-xs font-medium text-[#4F46E5] hover:text-indigo-700"
+              className="text-xs font-medium text-[#9D7A26] hover:text-[#83651E]"
             >
               Open POS
             </Link>
@@ -361,7 +361,7 @@ export default function ExecutiveDashboardPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[740px] text-left text-sm">
-            <thead className="border-b border-slate-100 bg-slate-50/60 text-xs font-medium text-slate-500">
+            <thead className="border-b border-neutral-100 bg-[#FAF9F6] text-xs font-medium text-neutral-500">
               <tr>
                 <th className="px-5 py-3 sm:px-6">Order ID</th>
                 <th className="px-4 py-3">Date</th>
@@ -373,27 +373,27 @@ export default function ExecutiveDashboardPage() {
                 <th className="px-5 py-3 text-right sm:px-6">Profit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-neutral-100">
               {recentSales.map((tx) => (
-                <tr key={tx.OrderID} className="transition-colors hover:bg-slate-50/60">
-                  <td className="px-5 py-3.5 font-mono text-xs text-slate-600 sm:px-6">
+                <tr key={tx.OrderID} className="transition-colors hover:bg-[#FAF9F6]">
+                  <td className="px-5 py-3.5 font-mono text-xs text-neutral-600 sm:px-6">
                     {tx.OrderID}
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-slate-500">
+                  <td className="px-4 py-3.5 text-xs text-neutral-500">
                     {formatDate(tx.OrderDate)}
                   </td>
-                  <td className="px-4 py-3.5 font-medium text-[#0F172A]">{tx.BookTitle}</td>
-                  <td className="px-4 py-3.5 text-xs text-slate-600">{tx.Genre}</td>
+                  <td className="px-4 py-3.5 font-medium text-[#000000]">{tx.BookTitle}</td>
+                  <td className="px-4 py-3.5 text-xs text-neutral-600">{tx.Genre}</td>
                   <td className="px-4 py-3.5">
                     <FormatBadge format={tx.Format} />
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono text-xs text-slate-700">
+                  <td className="px-4 py-3.5 text-right font-mono text-xs text-neutral-700">
                     {tx.Quantity}
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono text-xs font-medium text-[#0F172A]">
+                  <td className="px-4 py-3.5 text-right font-mono text-xs font-medium text-[#000000]">
                     {formatCurrency(tx.Sales)}
                   </td>
-                  <td className="px-5 py-3.5 text-right font-mono text-xs font-medium text-emerald-700 sm:px-6">
+                  <td className="px-5 py-3.5 text-right font-mono text-xs font-medium text-[#9D7A26] sm:px-6">
                     {formatCurrency(tx.Profit)}
                   </td>
                 </tr>

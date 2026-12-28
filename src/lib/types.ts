@@ -199,6 +199,8 @@ export interface StaffAccount {
   id: string;
   name: string;
   email: string;
+  username: string;
+  password: string;
   role: UserRole;
   department: string;
   active: boolean;

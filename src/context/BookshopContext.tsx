@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type {
   BookFormat,
   BookItem,
@@ -27,6 +27,9 @@ import {
 } from "@/lib/seed-data";
 import { formatCurrency, toNaira } from "@/lib/utils";
 
+const STORAGE_STAFF_KEY = "fulafia_bookshop_staff_v1";
+const STORAGE_USER_KEY = "fulafia_bookshop_active_user_v1";
+
 interface NewBookInput {
   title: string;
   author: string;
@@ -38,6 +41,15 @@ interface NewBookInput {
   availableQty: number;
   safetyStock: number;
   leadTimeDays: number;
+}
+
+interface NewStaffInput {
+  name: string;
+  email: string;
+  department: string;
+  role: UserRole;
+  username: string;
+  password: string;
 }
 
 interface PosLineItem {
@@ -63,8 +75,20 @@ interface BookshopContextValue {
   staffAccounts: StaffAccount[];
   activeRole: UserRole;
   activeUser: StaffAccount;
+  isAuthenticated: boolean;
   setActiveRole: (role: UserRole) => void;
+  login: (
+    identifier: string,
+    password: string
+  ) => { ok: boolean; error?: string; user?: StaffAccount };
+  logout: () => void;
   updateStaffRole: (staffId: string, role: UserRole) => void;
+  updateStaffCredentials: (
+    staffId: string,
+    username: string,
+    password: string
+  ) => { ok: boolean; error?: string };
+  createStaffAccount: (input: NewStaffInput) => { ok: boolean; error?: string };
   toggleStaffActive: (staffId: string) => void;
   can: (permission: Permission) => boolean;
   globalSearch: string;
@@ -154,9 +178,58 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>(INITIAL_PURCHASE_ORDERS);
   const [importHistory, setImportHistory] = useState<ImportHistoryEntry[]>(INITIAL_IMPORT_HISTORY);
   const [staffAccounts, setStaffAccounts] = useState<StaffAccount[]>(INITIAL_STAFF_ACCOUNTS);
-  const [activeRole, setActiveRoleState] = useState<UserRole>("Bookshop Manager");
+  const [activeUserId, setActiveUserId] = useState<string>("USR-001");
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
   const [globalSearch, setGlobalSearch] = useState("");
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Hydrate persisted staff accounts & session from localStorage safely after mount
+  useEffect(() => {
+    try {
+      const savedStaff = window.localStorage.getItem(STORAGE_STAFF_KEY);
+      if (savedStaff) {
+        const parsed = JSON.parse(savedStaff) as StaffAccount[];
+        if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].username) {
+          setStaffAccounts(parsed);
+        }
+      }
+      const savedUser = window.localStorage.getItem(STORAGE_USER_KEY);
+      if (savedUser) {
+        if (savedUser === "__LOGGED_OUT__") {
+          setIsAuthenticated(false);
+        } else {
+          setActiveUserId(savedUser);
+          setIsAuthenticated(true);
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(STORAGE_STAFF_KEY, JSON.stringify(staffAccounts));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [staffAccounts, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(
+        STORAGE_USER_KEY,
+        isAuthenticated ? activeUserId : "__LOGGED_OUT__"
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [activeUserId, isAuthenticated, hydrated]);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -170,33 +243,91 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
     }, 3800);
   }, []);
 
-  const can = useCallback((permission: Permission) => hasPermission(activeRole, permission), [activeRole]);
-
   const activeUser = useMemo(() => {
     return (
-      staffAccounts.find((s) => s.role === activeRole && s.active) ??
-      staffAccounts[0]
+      staffAccounts.find((s) => s.id === activeUserId) ??
+      staffAccounts[0] ??
+      INITIAL_STAFF_ACCOUNTS[0]
     );
-  }, [staffAccounts, activeRole]);
+  }, [staffAccounts, activeUserId]);
+
+  const activeRole = activeUser.role;
+
+  const can = useCallback(
+    (permission: Permission) => hasPermission(activeRole, permission),
+    [activeRole]
+  );
 
   const setActiveRole = useCallback(
     (role: UserRole) => {
-      setActiveRoleState(role);
-      pushToast({
-        type: "info",
-        title: `Switched to ${role}`,
-        description: "Navigation and actions updated to match role permissions.",
-      });
+      const matched =
+        staffAccounts.find((s) => s.role === role && s.active) ??
+        staffAccounts.find((s) => s.role === role);
+      if (matched) {
+        setActiveUserId(matched.id);
+        setIsAuthenticated(true);
+        pushToast({
+          type: "info",
+          title: `Switched to ${matched.role}`,
+          description: `Signed in as ${matched.name} (@${matched.username}).`,
+        });
+      }
     },
-    [pushToast]
+    [staffAccounts, pushToast]
   );
+
+  const login = useCallback(
+    (identifier: string, password: string) => {
+      const q = identifier.trim().toLowerCase();
+      if (!q || !password) {
+        return { ok: false, error: "Enter both username/email and password." };
+      }
+
+      const found = staffAccounts.find(
+        (s) => s.username.toLowerCase() === q || s.email.toLowerCase() === q
+      );
+
+      if (!found || found.password !== password) {
+        return { ok: false, error: "Invalid username or password." };
+      }
+
+      if (!found.active) {
+        return {
+          ok: false,
+          error: "This account is suspended. Contact the System Administrator.",
+        };
+      }
+
+      setActiveUserId(found.id);
+      setIsAuthenticated(true);
+      setStaffAccounts((prev) =>
+        prev.map((s) => (s.id === found.id ? { ...s, lastActive: "Online now" } : s))
+      );
+      pushToast({
+        type: "success",
+        title: `Welcome, ${found.name}`,
+        description: `Signed in as ${found.role}.`,
+      });
+      return { ok: true, user: found };
+    },
+    [staffAccounts, pushToast]
+  );
+
+  const logout = useCallback(() => {
+    setIsAuthenticated(false);
+    pushToast({
+      type: "info",
+      title: "Signed out",
+      description: "Sign in with any assigned staff account.",
+    });
+  }, [pushToast]);
 
   const requirePermission = useCallback(
     (permission: Permission, actionLabel: string): boolean => {
       if (hasPermission(activeRole, permission)) return true;
       pushToast({
         type: "error",
-        title: "Permission Denied",
+        title: "Permission denied",
         description: `${activeRole} cannot ${actionLabel}.`,
       });
       return false;
@@ -212,21 +343,113 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
       );
       pushToast({
         type: "success",
-        title: "Role Updated",
+        title: "Role updated",
         description: `Assigned ${role}.`,
       });
     },
     [requirePermission, pushToast]
   );
 
+  const updateStaffCredentials = useCallback(
+    (staffId: string, username: string, password: string) => {
+      if (!hasPermission(activeRole, "manage_users")) {
+        return { ok: false, error: "Only System Administrators can assign credentials." };
+      }
+      const cleanUser = username.trim().toLowerCase();
+      if (cleanUser.length < 3) {
+        return { ok: false, error: "Username must be at least 3 characters." };
+      }
+      if (/\s/.test(cleanUser)) {
+        return { ok: false, error: "Username cannot contain spaces." };
+      }
+      if (password.length < 6) {
+        return { ok: false, error: "Password must be at least 6 characters." };
+      }
+      const conflict = staffAccounts.find(
+        (s) => s.id !== staffId && s.username.toLowerCase() === cleanUser
+      );
+      if (conflict) {
+        return { ok: false, error: `Username "${cleanUser}" is already taken.` };
+      }
+
+      const target = staffAccounts.find((s) => s.id === staffId);
+      setStaffAccounts((prev) =>
+        prev.map((s) =>
+          s.id === staffId ? { ...s, username: cleanUser, password } : s
+        )
+      );
+      pushToast({
+        type: "success",
+        title: "Credentials assigned",
+        description: `Login updated for ${target?.name ?? cleanUser} (@${cleanUser}).`,
+      });
+      return { ok: true };
+    },
+    [activeRole, staffAccounts, pushToast]
+  );
+
+  const createStaffAccount = useCallback(
+    (input: NewStaffInput) => {
+      if (!hasPermission(activeRole, "manage_users")) {
+        return { ok: false, error: "Only System Administrators can add staff accounts." };
+      }
+      const cleanUser = input.username.trim().toLowerCase();
+      const cleanEmail = input.email.trim().toLowerCase();
+      if (!input.name.trim() || !cleanEmail || !cleanUser) {
+        return { ok: false, error: "All required fields must be filled." };
+      }
+      if (cleanUser.length < 3 || /\s/.test(cleanUser)) {
+        return { ok: false, error: "Username must be 3+ characters with no spaces." };
+      }
+      if (input.password.length < 6) {
+        return { ok: false, error: "Password must be at least 6 characters." };
+      }
+      if (staffAccounts.some((s) => s.username.toLowerCase() === cleanUser)) {
+        return { ok: false, error: `Username "${cleanUser}" is already taken.` };
+      }
+      if (staffAccounts.some((s) => s.email.toLowerCase() === cleanEmail)) {
+        return { ok: false, error: `Email "${cleanEmail}" is already registered.` };
+      }
+
+      const newStaff: StaffAccount = {
+        id: `USR-${String(staffAccounts.length + 1).padStart(3, "0")}`,
+        name: input.name.trim(),
+        email: cleanEmail,
+        username: cleanUser,
+        password: input.password,
+        role: input.role,
+        department: input.department.trim() || "Bookshop",
+        active: true,
+        lastActive: "Never signed in",
+      };
+
+      setStaffAccounts((prev) => [...prev, newStaff]);
+      pushToast({
+        type: "success",
+        title: `Created ${newStaff.name}`,
+        description: `Assigned ${newStaff.role} (@${newStaff.username}).`,
+      });
+      return { ok: true };
+    },
+    [activeRole, staffAccounts, pushToast]
+  );
+
   const toggleStaffActive = useCallback(
     (staffId: string) => {
       if (!requirePermission("manage_users", "modify account status")) return;
+      if (staffId === activeUser.id) {
+        pushToast({
+          type: "error",
+          title: "Cannot suspend yourself",
+          description: "Switch to another administrator account first.",
+        });
+        return;
+      }
       setStaffAccounts((prev) =>
         prev.map((s) => (s.id === staffId ? { ...s, active: !s.active } : s))
       );
     },
-    [requirePermission]
+    [requirePermission, activeUser.id, pushToast]
   );
 
   const suppliers = useMemo(() => buildSuppliers(sales, books), [sales, books]);
@@ -365,7 +588,7 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
 
       pushToast({
         type: "success",
-        title: `Stock ${type} Saved`,
+        title: `Stock ${type} saved`,
         description: `Adjusted by ${delta >= 0 ? "+" : ""}${delta} units.`,
       });
     },
@@ -483,8 +706,8 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
       const grandTotal = newSales.reduce((s, r) => s + r.Sales, 0);
       pushToast({
         type: "success",
-        title: `Sale Completed (${orderId})`,
-        description: `${formatCurrency(grandTotal)} · stock updated automatically.`,
+        title: `Sale completed (${orderId})`,
+        description: `${formatCurrency(grandTotal)} · stock updated.`,
       });
 
       return { ok: true, orderId };
@@ -538,7 +761,7 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
         pushToast({
           type: "success",
           title: `Approved ${target.bookTitle}`,
-          description: `${poId} created · ${finalQty} units (${formatCurrency(finalCost)}).`,
+          description: `${poId} · ${finalQty} units (${formatCurrency(finalCost)}).`,
         });
       } else if (status === "Rejected") {
         pushToast({
@@ -565,7 +788,7 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
       if (validRecords.length === 0) {
         pushToast({
           type: "error",
-          title: "Nothing to Import",
+          title: "Nothing to import",
           description: "No valid new records found.",
         });
         return;
@@ -595,7 +818,7 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
 
       pushToast({
         type: "success",
-        title: `Imported ${validRecords.length} Records`,
+        title: `Imported ${validRecords.length} records`,
         description: `${meta.duplicateRows} duplicates · ${meta.rejectedRows} rejected.`,
       });
     },
@@ -627,10 +850,18 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
     setPurchaseOrders(INITIAL_PURCHASE_ORDERS);
     setImportHistory(INITIAL_IMPORT_HISTORY);
     setStaffAccounts(INITIAL_STAFF_ACCOUNTS);
+    setActiveUserId("USR-001");
+    setIsAuthenticated(true);
+    try {
+      window.localStorage.removeItem(STORAGE_STAFF_KEY);
+      window.localStorage.removeItem(STORAGE_USER_KEY);
+    } catch {
+      // ignore
+    }
     pushToast({
       type: "info",
-      title: "Data Reset",
-      description: "Restored the original 700 sales records.",
+      title: "Data reset",
+      description: "Restored default sales records and staff credentials.",
     });
   }, [initialSales, initialBooks, initialMovs, initialRecs, pushToast]);
 
@@ -646,8 +877,13 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
       staffAccounts,
       activeRole,
       activeUser,
+      isAuthenticated,
       setActiveRole,
+      login,
+      logout,
       updateStaffRole,
+      updateStaffCredentials,
+      createStaffAccount,
       toggleStaffActive,
       can,
       globalSearch,
@@ -679,8 +915,13 @@ export function BookshopProvider({ children }: { children: React.ReactNode }) {
       staffAccounts,
       activeRole,
       activeUser,
+      isAuthenticated,
       setActiveRole,
+      login,
+      logout,
       updateStaffRole,
+      updateStaffCredentials,
+      createStaffAccount,
       toggleStaffActive,
       can,
       globalSearch,

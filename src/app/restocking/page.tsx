@@ -67,16 +67,16 @@ export default function PredictiveRestockingPage() {
         {/* Clean Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#000000] sm:text-3xl">
               Predictive Restocking
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-neutral-500">
               Reorder suggestions calculated from stock levels, lead time, and forecasted demand.
             </p>
           </div>
           <Link
             href="/guide#restocking"
-            className="text-xs font-medium text-slate-500 underline-offset-4 hover:text-[#4F46E5] hover:underline"
+            className="text-xs font-medium text-neutral-500 underline-offset-4 hover:text-[#9D7A26] hover:underline"
           >
             View ROP calculation
           </Link>
@@ -84,38 +84,38 @@ export default function PredictiveRestockingPage() {
 
         {/* Summary Strip */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
-            <p className="text-xs font-medium text-slate-500">Below Reorder Point</p>
-            <p className="mt-2.5 text-3xl font-semibold tabular-nums text-[#0F172A]">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+            <p className="text-xs font-medium text-neutral-500">Below Reorder Point</p>
+            <p className="mt-2.5 text-3xl font-semibold tabular-nums text-[#000000]">
               {formatNumber(summary.belowRop)}
             </p>
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-neutral-500">
               {summary.pendingCount} pending · {summary.approvedCount} approved
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
-            <p className="text-xs font-medium text-slate-500">Suggested Reorder Units</p>
-            <p className="mt-2.5 text-3xl font-semibold tabular-nums text-[#0F172A]">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+            <p className="text-xs font-medium text-neutral-500">Suggested Reorder Units</p>
+            <p className="mt-2.5 text-3xl font-semibold tabular-nums text-[#000000]">
               {formatNumber(summary.totalUnits)}
             </p>
-            <p className="mt-1.5 text-xs text-slate-500">Excludes rejected requests</p>
+            <p className="mt-1.5 text-xs text-neutral-500">Excludes rejected requests</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
-            <p className="text-xs font-medium text-slate-500">Estimated Restock Cost</p>
-            <p className="mt-2.5 text-3xl font-semibold tabular-nums text-[#0F172A]">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+            <p className="text-xs font-medium text-neutral-500">Estimated Restock Cost</p>
+            <p className="mt-2.5 text-3xl font-semibold tabular-nums text-[#000000]">
               {formatCurrency(summary.totalCost, true)}
             </p>
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-neutral-500">
               {formatCurrency(summary.totalCost)} total
             </p>
           </div>
         </div>
 
         {/* Table Card */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
-          <div className="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:px-6">
+        <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+          <div className="flex flex-col justify-between gap-3 border-b border-neutral-100 p-4 sm:flex-row sm:items-center sm:px-6">
             <div className="flex flex-wrap items-center gap-1.5">
               {(["All", "Pending", "Approved", "Rejected"] as const).map((status) => (
                 <button
@@ -125,8 +125,8 @@ export default function PredictiveRestockingPage() {
                   className={cn(
                     "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                     statusFilter === status
-                      ? "bg-[#4F46E5] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#9D7A26] text-white"
+                      : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                   )}
                 >
                   {status}
@@ -136,19 +136,19 @@ export default function PredictiveRestockingPage() {
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter title or publisher..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-1.5 pl-8 pr-3 text-xs text-[#0F172A] focus:border-[#4F46E5] focus:bg-white focus:outline-none sm:w-52"
+                  className="w-full rounded-xl border border-neutral-200 bg-[#FAF9F6] py-1.5 pl-8 pr-3 text-xs text-[#000000] focus:border-[#9D7A26] focus:bg-white focus:outline-none sm:w-52"
                 />
               </div>
               <select
                 value={formatFilter}
                 onChange={(e) => setFormatFilter(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-[#0F172A] focus:border-[#4F46E5] focus:outline-none"
+                className="rounded-xl border border-neutral-200 bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#000000] focus:border-[#9D7A26] focus:outline-none"
               >
                 <option value="All">All formats</option>
                 {ALL_FORMATS.map((f) => (
@@ -161,14 +161,14 @@ export default function PredictiveRestockingPage() {
           </div>
 
           {!canApprove && (
-            <div className="border-b border-slate-100 bg-slate-50/70 px-5 py-2.5 text-xs text-slate-500 sm:px-6">
+            <div className="border-b border-neutral-100 bg-[#FAF9F6] px-5 py-2.5 text-xs text-neutral-500 sm:px-6">
               Read-only view — only Bookshop Managers and Administrators can approve, edit, or reject restock orders.
             </div>
           )}
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1060px] text-left text-xs">
-              <thead className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-medium text-slate-500">
+              <thead className="border-b border-neutral-100 bg-[#FAF9F6] text-[11px] font-medium text-neutral-500">
                 <tr>
                   <th className="px-5 py-3.5 sm:px-6">Book</th>
                   <th className="px-3 py-3.5">Publisher</th>
@@ -182,26 +182,26 @@ export default function PredictiveRestockingPage() {
                   <th className="px-5 py-3.5 text-right sm:px-6">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-neutral-100">
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="px-6 py-14 text-center text-sm text-slate-400">
+                    <td colSpan={10} className="px-6 py-14 text-center text-sm text-neutral-400">
                       No matching recommendations.
                     </td>
                   </tr>
                 ) : (
                   filtered.slice(0, 40).map((rec) => (
-                    <tr key={rec.id} className="transition-colors hover:bg-slate-50/50">
+                    <tr key={rec.id} className="transition-colors hover:bg-[#FAF9F6]">
                       <td className="px-5 py-4 sm:px-6">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-[#0F172A]">
+                          <span className="text-sm font-medium text-[#000000]">
                             {rec.bookTitle}
                           </span>
                           <FormatBadge format={rec.format} />
                         </div>
-                        <p className="mt-1 text-[11px] text-slate-500">{rec.explanation}</p>
+                        <p className="mt-1 text-[11px] text-neutral-500">{rec.explanation}</p>
                       </td>
-                      <td className="px-3 py-4 text-slate-600">{rec.publisher}</td>
+                      <td className="px-3 py-4 text-neutral-600">{rec.publisher}</td>
                       <td className="px-3 py-4 text-right font-mono font-semibold">
                         <span
                           className={
@@ -209,32 +209,32 @@ export default function PredictiveRestockingPage() {
                               ? "text-rose-600"
                               : rec.currentStock < rec.safetyStock
                               ? "text-orange-600"
-                              : "text-amber-700"
+                              : "text-[#9D7A26]"
                           }
                         >
                           {rec.currentStock}
                         </span>
                       </td>
-                      <td className="px-3 py-4 text-right font-mono text-slate-500">
+                      <td className="px-3 py-4 text-right font-mono text-neutral-500">
                         {rec.safetyStock}
                       </td>
-                      <td className="px-3 py-4 text-right font-mono font-medium text-[#0F172A]">
+                      <td className="px-3 py-4 text-right font-mono font-medium text-[#000000]">
                         {rec.reorderPoint}
                       </td>
                       <td className="px-3 py-4 text-right">
-                        <p className="font-mono font-medium text-[#0F172A]">
+                        <p className="font-mono font-medium text-[#000000]">
                           {rec.forecastedDemand}
                         </p>
-                        <p className="text-[10px] text-slate-400">{rec.modelUsed}</p>
+                        <p className="text-[10px] text-neutral-400">{rec.modelUsed}</p>
                       </td>
-                      <td className="px-3 py-4 text-center font-mono text-slate-600">
+                      <td className="px-3 py-4 text-center font-mono text-neutral-600">
                         {rec.leadTimeDays}d
                       </td>
                       <td className="px-3 py-4 text-right">
-                        <p className="font-mono text-sm font-semibold text-[#4F46E5]">
+                        <p className="font-mono text-sm font-semibold text-[#9D7A26]">
                           {rec.suggestedQty}
                         </p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-[10px] text-neutral-500">
                           {formatCurrency(rec.estimatedCost)}
                         </p>
                       </td>
@@ -247,7 +247,7 @@ export default function PredictiveRestockingPage() {
                             type="button"
                             onClick={() => updateRestockStatus(rec.id, "Approved")}
                             disabled={!canApprove || rec.status === "Approved"}
-                            className="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-35"
+                            className="rounded-lg bg-[#9D7A26] px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-[#83651E] disabled:cursor-not-allowed disabled:opacity-35"
                           >
                             Approve
                           </button>
@@ -255,7 +255,7 @@ export default function PredictiveRestockingPage() {
                             type="button"
                             onClick={() => openEditModal(rec)}
                             disabled={!canApprove}
-                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-35"
+                            className="rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-[#FAF9F6] disabled:cursor-not-allowed disabled:opacity-35"
                           >
                             Edit
                           </button>
@@ -276,7 +276,7 @@ export default function PredictiveRestockingPage() {
             </table>
           </div>
           {filtered.length > 40 && (
-            <div className="border-t border-slate-100 bg-slate-50/50 px-5 py-3 text-xs text-slate-500 sm:px-6">
+            <div className="border-t border-neutral-100 bg-[#FAF9F6] px-5 py-3 text-xs text-neutral-500 sm:px-6">
               Showing 40 of {filtered.length} items. Use search or filters to narrow.
             </div>
           )}
@@ -292,22 +292,22 @@ export default function PredictiveRestockingPage() {
         >
           {editingRec && (
             <form onSubmit={handleSaveEdit} className="space-y-5">
-              <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3.5 text-center text-xs">
+              <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#FAF9F6] p-3.5 text-center text-xs">
                 <div>
-                  <p className="text-slate-500">Stock</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#0F172A]">
+                  <p className="text-neutral-500">Stock</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-[#000000]">
                     {editingRec.currentStock}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">ROP</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#0F172A]">
+                  <p className="text-neutral-500">ROP</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-[#000000]">
                     {editingRec.reorderPoint}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Unit cost</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#0F172A]">
+                  <p className="text-neutral-500">Unit cost</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-[#000000]">
                     {formatCurrency(editingRec.unitCost)}
                   </p>
                 </div>
@@ -316,7 +316,7 @@ export default function PredictiveRestockingPage() {
               <div>
                 <label
                   htmlFor="edit-qty"
-                  className="mb-1.5 block text-xs font-medium text-slate-600"
+                  className="mb-1.5 block text-xs font-medium text-neutral-600"
                 >
                   Order quantity
                 </label>
@@ -328,11 +328,11 @@ export default function PredictiveRestockingPage() {
                   required
                   value={editedQtyInput}
                   onChange={(e) => setEditedQtyInput(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 font-mono text-sm font-semibold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 font-mono text-sm font-semibold text-[#000000] focus:border-[#9D7A26] focus:outline-none focus:ring-2 focus:ring-[#9D7A26]/20"
                 />
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-neutral-500">
                   Estimated cost:{" "}
-                  <span className="font-semibold text-[#0F172A]">
+                  <span className="font-semibold text-[#000000]">
                     {formatCurrency(Math.max(0, Number(editedQtyInput) || 0) * editingRec.unitCost)}
                   </span>
                 </p>
@@ -342,13 +342,13 @@ export default function PredictiveRestockingPage() {
                 <button
                   type="button"
                   onClick={() => setEditingRec(null)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-neutral-200 px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-[#FAF9F6]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#4F46E5] px-4 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+                  className="rounded-xl bg-[#9D7A26] px-4 py-2 text-xs font-medium text-white hover:bg-[#83651E]"
                 >
                   Save
                 </button>

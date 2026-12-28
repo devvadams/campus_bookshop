@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#F8FAFC] font-sans text-[#0F172A]">
+      <body className="min-h-full bg-white font-sans text-black">
         <BookshopProvider>
           <AppShell>{children}</AppShell>
         </BookshopProvider>

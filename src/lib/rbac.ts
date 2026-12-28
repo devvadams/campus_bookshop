@@ -80,26 +80,26 @@ export const ROLE_SUMMARY: Record<
 > = {
   "System Administrator": {
     short: "Admin",
-    description: "Full access including staff accounts and role management.",
-    badgeClass: "border-slate-300 bg-slate-100 text-slate-800",
+    description: "Full access including staff accounts and login credentials.",
+    badgeClass: "border-black bg-black text-white",
     defaultHome: "/",
   },
   "Bookshop Manager": {
     short: "Manager",
     description: "Oversees stock, suppliers, forecasts, approvals, and reports.",
-    badgeClass: "border-indigo-200 bg-indigo-50 text-[#4F46E5]",
+    badgeClass: "border-[#E2D4AE] bg-[#F7F3E8] text-[#9D7A26]",
     defaultHome: "/",
   },
   "Inventory Officer": {
     short: "Inventory",
     description: "Manages book catalog, stock movements, receipts, and imports.",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    badgeClass: "border-neutral-300 bg-neutral-100 text-black",
     defaultHome: "/inventory",
   },
   "Sales Officer": {
     short: "Sales",
     description: "Checks availability, processes sales at POS, and views reports.",
-    badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+    badgeClass: "border-neutral-200 bg-white text-neutral-800",
     defaultHome: "/pos",
   },
 };
@@ -124,5 +124,5 @@ export const PERMISSION_LABELS: Array<{ key: Permission; label: string; group: s
   { key: "approve_restock", label: "Approve, Edit & Reject Restocks", group: "Restocking" },
   { key: "view_reports", label: "View Reports", group: "Reports" },
   { key: "export_reports", label: "Export CSV Reports", group: "Reports" },
-  { key: "manage_users", label: "Manage Staff & Roles", group: "Admin" },
+  { key: "manage_users", label: "Manage Staff, Roles & Logins", group: "Admin" },
 ];

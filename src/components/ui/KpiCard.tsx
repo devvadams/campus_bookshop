@@ -10,15 +10,17 @@ interface KpiCardProps {
   delta?: string;
   deltaType?: "positive" | "negative" | "neutral";
   icon?: LucideIcon;
-  accent?: "indigo" | "emerald" | "amber" | "rose" | "slate";
+  accent?: "gold" | "black" | "indigo" | "emerald" | "amber" | "rose" | "slate";
 }
 
-const ACCENT_MAP = {
-  indigo: "bg-indigo-50 text-[#4F46E5]",
-  emerald: "bg-emerald-50 text-emerald-600",
-  amber: "bg-amber-50 text-amber-600",
-  rose: "bg-rose-50 text-rose-600",
-  slate: "bg-slate-100 text-slate-600",
+const ACCENT_MAP: Record<NonNullable<KpiCardProps["accent"]>, string> = {
+  gold: "bg-[#F7F3E8] text-[#9D7A26]",
+  black: "bg-black text-white",
+  indigo: "bg-[#F7F3E8] text-[#9D7A26]",
+  emerald: "bg-[#F7F3E8] text-[#9D7A26]",
+  amber: "bg-[#F7F3E8] text-[#9D7A26]",
+  rose: "bg-black text-white",
+  slate: "bg-neutral-100 text-black",
 };
 
 export function KpiCard({
@@ -28,12 +30,12 @@ export function KpiCard({
   delta,
   deltaType = "neutral",
   icon: Icon,
-  accent = "indigo",
+  accent = "gold",
 }: KpiCardProps) {
   return (
-    <div className="rounded-2xl border border-slate-200/90 bg-white p-5 transition-colors hover:border-slate-300 sm:p-6">
+    <div className="rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-[#9D7A26]/50 sm:p-6">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-medium text-slate-500">{title}</p>
+        <p className="text-xs font-medium text-neutral-500">{title}</p>
         {Icon && (
           <span
             className={cn(
@@ -46,7 +48,7 @@ export function KpiCard({
         )}
       </div>
 
-      <p className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-[#0F172A] sm:text-[28px]">
+      <p className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-black sm:text-[28px]">
         {value}
       </p>
 
@@ -56,16 +58,16 @@ export function KpiCard({
             <span
               className={cn(
                 "font-medium",
-                deltaType === "positive" && "text-emerald-700",
-                deltaType === "negative" && "text-rose-600",
-                deltaType === "neutral" && "text-slate-600"
+                deltaType === "positive" && "text-[#9D7A26]",
+                deltaType === "negative" && "text-black underline decoration-[#9D7A26]/60 underline-offset-2",
+                deltaType === "neutral" && "text-neutral-600"
               )}
             >
               {delta}
             </span>
           )}
-          {delta && subtitle && <span className="text-slate-300">·</span>}
-          {subtitle && <span className="text-slate-500">{subtitle}</span>}
+          {delta && subtitle && <span className="text-neutral-300">·</span>}
+          {subtitle && <span className="text-neutral-500">{subtitle}</span>}
         </div>
       )}
     </div>

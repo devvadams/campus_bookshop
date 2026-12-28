@@ -144,28 +144,28 @@ export default function DemandForecastingPage() {
         {/* Clean Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#000000] sm:text-3xl">
               Demand Forecasting
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-neutral-500">
               Compare SMA, WMA, and Linear Regression on weekly sales demand.
             </p>
           </div>
           <Link
             href="/guide#forecasting"
-            className="text-xs font-medium text-slate-500 underline-offset-4 hover:text-[#4F46E5] hover:underline"
+            className="text-xs font-medium text-neutral-500 underline-offset-4 hover:text-[#9D7A26] hover:underline"
           >
             How models are evaluated
           </Link>
         </div>
 
         {/* Control Bar */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
             <div className="md:col-span-5">
               <label
                 htmlFor="forecast-series"
-                className="mb-1.5 block text-xs font-medium text-slate-500"
+                className="mb-1.5 block text-xs font-medium text-neutral-500"
               >
                 Book or series
               </label>
@@ -173,7 +173,7 @@ export default function DemandForecastingPage() {
                 id="forecast-series"
                 value={selectedKey}
                 onChange={(e) => setSelectedKey(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-[#0F172A] focus:border-[#4F46E5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                className="w-full rounded-xl border border-neutral-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm font-medium text-[#000000] focus:border-[#9D7A26] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#9D7A26]/20"
               >
                 <optgroup label="Aggregate">
                   {seriesOptions.agg.map((o) => (
@@ -200,10 +200,10 @@ export default function DemandForecastingPage() {
             </div>
 
             <div className="md:col-span-4">
-              <span className="mb-1.5 block text-xs font-medium text-slate-500">
+              <span className="mb-1.5 block text-xs font-medium text-neutral-500">
                 Horizon
               </span>
-              <div className="grid grid-cols-3 rounded-xl border border-slate-200 bg-slate-50/70 p-1">
+              <div className="grid grid-cols-3 rounded-xl border border-neutral-200 bg-[#FAF9F6] p-1">
                 {([4, 8, 12] as const).map((w) => (
                   <button
                     key={w}
@@ -212,8 +212,8 @@ export default function DemandForecastingPage() {
                     className={cn(
                       "rounded-lg py-1.5 text-xs font-medium transition-colors",
                       horizonWeeks === w
-                        ? "bg-white text-[#4F46E5] shadow-xs"
-                        : "text-slate-600 hover:text-[#0F172A]"
+                        ? "bg-white text-[#9D7A26] shadow-xs"
+                        : "text-neutral-600 hover:text-[#000000]"
                     )}
                   >
                     {w} Weeks
@@ -227,7 +227,7 @@ export default function DemandForecastingPage() {
                 type="button"
                 disabled={isRunning}
                 onClick={() => handleRunForecast()}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#9D7A26] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#83651E] disabled:opacity-60"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 {isRunning ? "Running..." : "Run Forecast"}
@@ -237,7 +237,7 @@ export default function DemandForecastingPage() {
 
           {/* Quick select */}
           <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 text-xs">
-            <span className="text-slate-400">Quick:</span>
+            <span className="text-neutral-400">Quick:</span>
             {["ALL", "Non-Fiction", "Book_367", "Book_4781", "Book_2303"].map((key) => (
               <button
                 key={key}
@@ -249,8 +249,8 @@ export default function DemandForecastingPage() {
                 className={cn(
                   "rounded-full border px-3 py-1 font-medium transition-colors",
                   activeResult.seriesKey === key
-                    ? "border-indigo-200 bg-indigo-50 text-[#4F46E5]"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-[#E2D4AE] bg-[#F7F3E8] text-[#9D7A26]"
+                    : "border-neutral-200 bg-white text-neutral-600 hover:bg-[#FAF9F6]"
                 )}
               >
                 {key === "ALL" ? "Store-Wide" : key}
@@ -264,11 +264,11 @@ export default function DemandForecastingPage() {
           className={cn(
             "flex flex-col justify-between gap-3 rounded-2xl border px-5 py-3.5 text-sm sm:flex-row sm:items-center",
             activeResult.suitability === "insufficient" &&
-              "border-amber-200 bg-amber-50/80 text-amber-900",
+              "border-[#E2D4AE] bg-[#F7F3E8] text-black",
             activeResult.suitability === "limited" &&
               "border-sky-200 bg-sky-50/70 text-sky-900",
             activeResult.suitability === "suitable" &&
-              "border-emerald-200 bg-emerald-50/60 text-emerald-900"
+              "border-[#E2D4AE] bg-[#F7F3E8]/70 text-black"
           )}
         >
           <p className="text-xs leading-relaxed sm:text-[13px]">
@@ -288,7 +288,7 @@ export default function DemandForecastingPage() {
                 setSelectedKey("ALL");
                 handleRunForecast("ALL", horizonWeeks);
               }}
-              className="shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100"
+              className="shrink-0 rounded-lg border border-[#9D7A26] bg-white px-3 py-1.5 text-xs font-medium text-[#9D7A26] hover:bg-[#EFE6CF]"
             >
               Use Store-Wide
             </button>
@@ -296,13 +296,13 @@ export default function DemandForecastingPage() {
         </div>
 
         {/* Multi-line Chart */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div>
-              <h2 className="text-base font-semibold text-[#0F172A]">
+              <h2 className="text-base font-semibold text-[#000000]">
                 {activeResult.seriesLabel}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-neutral-500">
                 Train {activeResult.trainSize}w · Test {activeResult.testSize}w · Forecast{" "}
                 {activeResult.horizonWeeks}w (*)
               </p>
@@ -311,10 +311,10 @@ export default function DemandForecastingPage() {
             <div className="flex flex-wrap items-center gap-2">
               {(
                 [
-                  { key: "actual", label: "Historical", color: "bg-[#0F172A]" },
-                  { key: "sma", label: "SMA", color: "bg-[#4F46E5]" },
-                  { key: "wma", label: "WMA", color: "bg-emerald-500" },
-                  { key: "lr", label: "Linear Regression", color: "bg-amber-500" },
+                  { key: "actual", label: "Historical", color: "bg-[#000000]" },
+                  { key: "sma", label: "SMA", color: "bg-[#9D7A26]" },
+                  { key: "wma", label: "WMA", color: "bg-black" },
+                  { key: "lr", label: "Linear Regression", color: "bg-neutral-500" },
                 ] as const
               ).map((s) => (
                 <button
@@ -326,8 +326,8 @@ export default function DemandForecastingPage() {
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-opacity",
                     visibleSeries[s.key]
-                      ? "border-slate-200 bg-white text-[#0F172A]"
-                      : "border-slate-200 bg-slate-50 text-slate-400 opacity-60"
+                      ? "border-neutral-200 bg-white text-[#000000]"
+                      : "border-neutral-200 bg-[#FAF9F6] text-neutral-400 opacity-60"
                   )}
                 >
                   <span className={cn("h-2 w-2 rounded-full", s.color)} />
@@ -343,16 +343,16 @@ export default function DemandForecastingPage() {
                 data={activeResult.chartData}
                 margin={{ top: 14, right: 16, left: -10, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
                 <XAxis
                   dataKey="period"
-                  tick={{ fill: "#64748B", fontSize: 11 }}
+                  tick={{ fill: "#737373", fontSize: 11 }}
                   tickLine={false}
                   axisLine={{ stroke: "#E2E8F0" }}
                   minTickGap={18}
                 />
                 <YAxis
-                  tick={{ fill: "#64748B", fontSize: 11 }}
+                  tick={{ fill: "#737373", fontSize: 11 }}
                   tickLine={false}
                   axisLine={false}
                   allowDecimals={false}
@@ -360,7 +360,7 @@ export default function DemandForecastingPage() {
                 <Tooltip
                   contentStyle={{
                     borderRadius: "12px",
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid #E5E5E5",
                     boxShadow: "0 8px 20px -6px rgb(15 23 42 / 0.12)",
                     fontSize: "12px",
                   }}
@@ -369,20 +369,20 @@ export default function DemandForecastingPage() {
                 {testStartLabel && (
                   <ReferenceLine
                     x={testStartLabel}
-                    stroke="#94A3B8"
+                    stroke="#A3A3A3"
                     strokeDasharray="4 4"
-                    label={{ value: "Test", position: "top", fill: "#64748B", fontSize: 10 }}
+                    label={{ value: "Test", position: "top", fill: "#737373", fontSize: 10 }}
                   />
                 )}
                 {forecastStartLabel && (
                   <ReferenceLine
                     x={forecastStartLabel}
-                    stroke="#4F46E5"
+                    stroke="#9D7A26"
                     strokeDasharray="5 4"
                     label={{
                       value: "Forecast",
                       position: "top",
-                      fill: "#4F46E5",
+                      fill: "#9D7A26",
                       fontSize: 10,
                       fontWeight: 600,
                     }}
@@ -394,9 +394,9 @@ export default function DemandForecastingPage() {
                     type="monotone"
                     dataKey="actual"
                     name="Historical"
-                    stroke="#0F172A"
+                    stroke="#000000"
                     strokeWidth={2.2}
-                    dot={{ r: 2.5, fill: "#0F172A" }}
+                    dot={{ r: 2.5, fill: "#000000" }}
                     activeDot={{ r: 5 }}
                     connectNulls={false}
                   />
@@ -406,7 +406,7 @@ export default function DemandForecastingPage() {
                     type="monotone"
                     dataKey="sma"
                     name="SMA"
-                    stroke="#4F46E5"
+                    stroke="#9D7A26"
                     strokeWidth={2}
                     strokeDasharray="6 3"
                     dot={false}
@@ -418,7 +418,7 @@ export default function DemandForecastingPage() {
                     type="monotone"
                     dataKey="wma"
                     name="WMA"
-                    stroke="#10B981"
+                    stroke="#000000"
                     strokeWidth={2}
                     strokeDasharray="3 3"
                     dot={false}
@@ -430,7 +430,7 @@ export default function DemandForecastingPage() {
                     type="monotone"
                     dataKey="lr"
                     name="Linear Regression"
-                    stroke="#F59E0B"
+                    stroke="#737373"
                     strokeWidth={2}
                     dot={false}
                     connectNulls
@@ -443,20 +443,20 @@ export default function DemandForecastingPage() {
 
         {/* Evaluation Table + Error Chart */}
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-          <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white xl:col-span-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4 sm:px-6">
+          <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white xl:col-span-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 px-5 py-4 sm:px-6">
               <div>
-                <h2 className="text-base font-semibold text-[#0F172A]">Model comparison</h2>
-                <p className="text-xs text-slate-500">Lower error is better</p>
+                <h2 className="text-base font-semibold text-[#000000]">Model comparison</h2>
+                <p className="text-xs text-neutral-500">Lower error is better</p>
               </div>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+              <span className="rounded-full bg-[#F7F3E8] px-3 py-1 text-xs font-medium text-[#9D7A26]">
                 Best: {bestMetric.model}
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[580px] text-left text-sm">
-                <thead className="border-b border-slate-100 bg-slate-50/60 text-xs font-medium text-slate-500">
+                <thead className="border-b border-neutral-100 bg-[#FAF9F6] text-xs font-medium text-neutral-500">
                   <tr>
                     <th className="px-5 py-3 sm:px-6">Model</th>
                     <th className="px-4 py-3 text-right">MAE</th>
@@ -468,44 +468,44 @@ export default function DemandForecastingPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-neutral-100">
                   {activeResult.metrics.map((m) => (
                     <tr
                       key={m.model}
-                      className={cn(m.isBest ? "bg-emerald-50/35" : "hover:bg-slate-50/50")}
+                      className={cn(m.isBest ? "bg-[#F7F3E8]/50" : "hover:bg-[#FAF9F6]")}
                     >
                       <td className="px-5 py-4 sm:px-6">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-[#0F172A]">{m.model}</span>
+                          <span className="font-semibold text-[#000000]">{m.model}</span>
                           {m.isBest && (
-                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-[#83651E]">
                               Best Model
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-right font-mono text-xs text-slate-700">
+                      <td className="px-4 py-4 text-right font-mono text-xs text-neutral-700">
                         {m.mae.toFixed(3)}
                       </td>
-                      <td className="px-4 py-4 text-right font-mono text-xs text-slate-500">
+                      <td className="px-4 py-4 text-right font-mono text-xs text-neutral-500">
                         {m.mse.toFixed(3)}
                       </td>
                       <td
                         className={cn(
                           "px-4 py-4 text-right font-mono text-xs font-semibold",
-                          m.isBest ? "text-emerald-700" : "text-[#0F172A]"
+                          m.isBest ? "text-[#9D7A26]" : "text-[#000000]"
                         )}
                       >
                         {m.rmse.toFixed(3)}
                       </td>
-                      <td className="px-4 py-4 text-right font-mono text-xs text-slate-500">
+                      <td className="px-4 py-4 text-right font-mono text-xs text-neutral-500">
                         {m.r2 === null ? "—" : m.r2.toFixed(4)}
                       </td>
                       <td className="px-5 py-4 text-right sm:px-6">
-                        <p className="font-mono text-xs font-semibold text-[#0F172A]">
+                        <p className="font-mono text-xs font-semibold text-[#000000]">
                           {formatNumber(Math.round(m.forecastSum))} units
                         </p>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-[11px] text-neutral-400">
                           {m.avgWeeklyForecast.toFixed(1)}/wk
                         </p>
                       </td>
@@ -516,34 +516,34 @@ export default function DemandForecastingPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-[#0F172A]">Error comparison</h2>
-            <p className="mt-0.5 text-xs text-slate-500">MAE &amp; RMSE in book units</p>
+          <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-[#000000]">Error comparison</h2>
+            <p className="mt-0.5 text-xs text-neutral-500">MAE &amp; RMSE in book units</p>
             <div className="mt-5 h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={errorChartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
                   <XAxis
                     dataKey="model"
-                    tick={{ fill: "#475569", fontSize: 12 }}
+                    tick={{ fill: "#404040", fontSize: 12 }}
                     axisLine={{ stroke: "#E2E8F0" }}
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ fill: "#64748B", fontSize: 11 }}
+                    tick={{ fill: "#737373", fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
                       borderRadius: "12px",
-                      border: "1px solid #E2E8F0",
+                      border: "1px solid #E5E5E5",
                       fontSize: "12px",
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: "12px" }} />
-                  <Bar dataKey="MAE" fill="#4F46E5" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="RMSE" fill="#10B981" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="MAE" fill="#9D7A26" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="RMSE" fill="#000000" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

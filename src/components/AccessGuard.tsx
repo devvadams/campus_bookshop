@@ -24,20 +24,20 @@ export function AccessGuard({
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-400">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-neutral-200 bg-white text-black">
         <Lock className="h-5 w-5" />
       </div>
-      <h1 className="mt-5 text-xl font-semibold tracking-tight text-[#0F172A]">
+      <h1 className="mt-5 text-xl font-semibold tracking-tight text-black">
         Access restricted
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Your current role (<span className="font-medium text-slate-700">{activeRole}</span>) does
-        not include permission to open <span className="font-medium text-slate-700">{pageTitle}</span>.
-        Switch roles from the account menu to preview other permissions.
+      <p className="mt-2 text-sm leading-relaxed text-neutral-500">
+        Your current role (<span className="font-medium text-black">{activeRole}</span>) does
+        not include permission to open <span className="font-medium text-black">{pageTitle}</span>.
+        Sign in with an authorised account or switch roles from the account menu.
       </p>
       <Link
         href={fallbackHref}
-        className="mt-6 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+        className="mt-6 rounded-xl bg-black px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9D7A26]"
       >
         Go to allowed workspace
       </Link>

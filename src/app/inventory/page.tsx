@@ -57,10 +57,10 @@ export default function InventoryPage() {
       <div className="space-y-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#000000] sm:text-3xl">
               Inventory
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-neutral-500">
               Monitor low-stock titles and review every stock movement.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function InventoryPage() {
             <button
               type="button"
               onClick={() => setAdjustOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#9D7A26] px-4 py-2 text-sm font-medium text-white hover:bg-[#83651E]"
             >
               <Plus className="h-4 w-4" />
               Record movement
@@ -78,10 +78,10 @@ export default function InventoryPage() {
         </div>
 
         {/* Watchlist */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#0F172A]">Low-stock watchlist</h2>
-            <span className="text-xs text-slate-500">Below reorder point</span>
+            <h2 className="text-base font-semibold text-[#000000]">Low-stock watchlist</h2>
+            <span className="text-xs text-neutral-500">Below reorder point</span>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {urgentBooks.map((b) => {
@@ -89,17 +89,17 @@ export default function InventoryPage() {
               return (
                 <div
                   key={b.id}
-                  className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4"
+                  className="rounded-xl border border-neutral-200 bg-[#FAF9F6] p-4"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-[#0F172A]">{b.title}</p>
-                      <p className="truncate text-[11px] text-slate-500">{b.publisher}</p>
+                      <p className="truncate text-sm font-medium text-[#000000]">{b.title}</p>
+                      <p className="truncate text-[11px] text-neutral-500">{b.publisher}</p>
                     </div>
                     <StockStatusPill status={st} />
                   </div>
                   <div className="mt-3 flex items-center justify-between text-xs">
-                    <span className="font-mono font-medium text-[#0F172A]">
+                    <span className="font-mono font-medium text-[#000000]">
                       {b.availableQty} / {b.reorderLevel} ROP
                     </span>
                     {canAdjust && (
@@ -111,7 +111,7 @@ export default function InventoryPage() {
                           setAdjQty(String(Math.max(10, b.reorderLevel - b.availableQty + 10)));
                           setAdjustOpen(true);
                         }}
-                        className="font-medium text-[#4F46E5] hover:underline"
+                        className="font-medium text-[#9D7A26] hover:underline"
                       >
                         Receive
                       </button>
@@ -124,8 +124,8 @@ export default function InventoryPage() {
         </section>
 
         {/* Ledger */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
-          <div className="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:px-6">
+        <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+          <div className="flex flex-col justify-between gap-3 border-b border-neutral-100 p-4 sm:flex-row sm:items-center sm:px-6">
             <div className="flex flex-wrap items-center gap-1.5">
               {(["All", "Sale", "Receipt", "Adjustment", "Opening"] as const).map((t) => (
                 <button
@@ -135,8 +135,8 @@ export default function InventoryPage() {
                   className={cn(
                     "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                     typeFilter === t
-                      ? "bg-[#4F46E5] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#9D7A26] text-white"
+                      : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                   )}
                 >
                   {t}
@@ -145,20 +145,20 @@ export default function InventoryPage() {
             </div>
 
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search book or ref..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-1.5 pl-8 pr-3 text-xs focus:border-[#4F46E5] focus:bg-white focus:outline-none sm:w-56"
+                className="w-full rounded-xl border border-neutral-200 bg-[#FAF9F6] py-1.5 pl-8 pr-3 text-xs focus:border-[#9D7A26] focus:bg-white focus:outline-none sm:w-56"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs">
-              <thead className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-medium text-slate-500">
+              <thead className="border-b border-neutral-100 bg-[#FAF9F6] text-[11px] font-medium text-neutral-500">
                 <tr>
                   <th className="px-5 py-3 sm:px-6">Date</th>
                   <th className="px-4 py-3">Type</th>
@@ -170,18 +170,18 @@ export default function InventoryPage() {
                   <th className="px-5 py-3 sm:px-6">Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-neutral-100">
                 {filteredMovements.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-50/50">
-                    <td className="px-5 py-3.5 text-slate-500 sm:px-6">{formatDate(m.date)}</td>
+                  <tr key={m.id} className="hover:bg-[#FAF9F6]">
+                    <td className="px-5 py-3.5 text-neutral-500 sm:px-6">{formatDate(m.date)}</td>
                     <td className="px-4 py-3.5">
                       <span
                         className={cn(
                           "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
-                          m.type === "Receipt" && "bg-emerald-50 text-emerald-700",
-                          m.type === "Sale" && "bg-indigo-50 text-[#4F46E5]",
-                          m.type === "Adjustment" && "bg-amber-50 text-amber-700",
-                          m.type === "Opening" && "bg-slate-100 text-slate-600"
+                          m.type === "Receipt" && "bg-[#F7F3E8] text-[#9D7A26]",
+                          m.type === "Sale" && "bg-[#F7F3E8] text-[#9D7A26]",
+                          m.type === "Adjustment" && "bg-[#F7F3E8] text-[#9D7A26]",
+                          m.type === "Opening" && "bg-neutral-100 text-neutral-600"
                         )}
                       >
                         {m.type}
@@ -189,24 +189,24 @@ export default function InventoryPage() {
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-[#0F172A]">{m.bookTitle}</span>
+                        <span className="font-medium text-[#000000]">{m.bookTitle}</span>
                         <FormatBadge format={m.format} />
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-500">{m.reference}</td>
+                    <td className="px-4 py-3.5 font-mono text-neutral-500">{m.reference}</td>
                     <td
                       className={cn(
                         "px-4 py-3.5 text-right font-mono font-semibold",
-                        m.quantityDelta >= 0 ? "text-emerald-700" : "text-rose-600"
+                        m.quantityDelta >= 0 ? "text-[#9D7A26]" : "text-rose-600"
                       )}
                     >
                       {m.quantityDelta >= 0 ? `+${m.quantityDelta}` : m.quantityDelta}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-slate-500">
-                      {m.previousQty} → <span className="font-medium text-[#0F172A]">{m.newQty}</span>
+                    <td className="px-4 py-3.5 text-right font-mono text-neutral-500">
+                      {m.previousQty} → <span className="font-medium text-[#000000]">{m.newQty}</span>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-600">{m.actor}</td>
-                    <td className="px-5 py-3.5 text-slate-500 sm:px-6">{m.note}</td>
+                    <td className="px-4 py-3.5 text-neutral-600">{m.actor}</td>
+                    <td className="px-5 py-3.5 text-neutral-500 sm:px-6">{m.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -223,11 +223,11 @@ export default function InventoryPage() {
         >
           <form onSubmit={handleAdjustSubmit} className="space-y-4 text-sm">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Book</label>
+              <label className="mb-1 block text-xs font-medium text-neutral-600">Book</label>
               <select
                 value={selectedBookId}
                 onChange={(e) => setSelectedBookId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm focus:border-[#9D7A26] focus:outline-none"
               >
                 {books.slice(0, 120).map((b) => (
                   <option key={b.id} value={b.id}>
@@ -238,47 +238,47 @@ export default function InventoryPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Type</label>
+                <label className="mb-1 block text-xs font-medium text-neutral-600">Type</label>
                 <select
                   value={adjType}
                   onChange={(e) => setAdjType(e.target.value as "Receipt" | "Adjustment")}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm focus:border-[#9D7A26] focus:outline-none"
                 >
                   <option value="Receipt">Receipt (+)</option>
                   <option value="Adjustment">Adjustment (+/−)</option>
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Quantity</label>
+                <label className="mb-1 block text-xs font-medium text-neutral-600">Quantity</label>
                 <input
                   type="number"
                   required
                   value={adjQty}
                   onChange={(e) => setAdjQty(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 font-mono text-sm focus:border-[#4F46E5] focus:outline-none"
+                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 font-mono text-sm focus:border-[#9D7A26] focus:outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Note</label>
+              <label className="mb-1 block text-xs font-medium text-neutral-600">Note</label>
               <input
                 value={adjNote}
                 onChange={(e) => setAdjNote(e.target.value)}
                 placeholder="e.g. Supplier delivery note"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm focus:border-[#9D7A26] focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setAdjustOpen(false)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-neutral-200 px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-[#FAF9F6]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#4F46E5] px-4 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+                className="rounded-xl bg-[#9D7A26] px-4 py-2 text-xs font-medium text-white hover:bg-[#83651E]"
               >
                 Save
               </button>

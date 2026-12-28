@@ -76,7 +76,7 @@ Role permissions live in `src/lib/rbac.ts` and are enforced across both navigati
 | Export CSV Reports | Yes | Yes | — | — |
 | Team & Roles (`/users`) | Yes | — | — | — |
 
-To test RBAC, click the **account menu** in the top-right header and switch between **Bookshop Manager**, **Inventory Officer**, **Sales Officer**, and **System Administrator**.
+To test RBAC, click the **account menu** in the top-right header to quick-switch roles, or click **Sign out** to test logging in on `/login` with credentials assigned by the **System Administrator** on `/users` (where Admins can create accounts, assign/reset usernames & passwords, and suspend/activate users). Default usernames are `admin`, `manager`, `inventory`, and `sales`.
 
 ---
 
