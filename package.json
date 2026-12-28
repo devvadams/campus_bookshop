@@ -1,0 +1,34 @@
+{
+  "name": "fulafia-campus-bookshop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "next": "15.5.31",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.31",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "reselect": "5.2.0",
+    "js-yaml": "4.1.0",
+    "acorn": "8.14.0"
+  }
+}
